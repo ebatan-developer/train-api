@@ -1,13 +1,21 @@
 import { Hono } from "hono";
+import { swaggerUI } from "@hono/swagger-ui";
 import companies from "./routes/companies";
 import lines from "./routes/lines";
 import stations from "./routes/stations";
+import { openApiDocument } from "./openapi";
 
 const app = new Hono();
+
+// OpenAPI 仕様 (JSON) と Swagger UI
+app.get("/openapi.json", (c) => c.json(openApiDocument));
+app.get("/", swaggerUI({ url: "/openapi.json" }));
 
 app.get("/", (c) =>
   c.json({
     name: "train-api",
+    docs: "/",
+    openapi: "/openapi.json",
     endpoints: [
       "GET /companies?q=&company_type=&e_status=&limit=&offset=",
       "GET /companies/:companyCd",
