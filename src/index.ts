@@ -1,9 +1,17 @@
-import { Hono } from 'hono'
+import { drizzle } from "drizzle-orm/d1";
+import { Hono } from "hono";
+import { env } from "cloudflare:workers";
 
-const app = new Hono()
+export interface Env {
+  DB: D1Database;
+}
 
-app.get('/', (c) => {
-  return c.text('Hello Hono!')
-})
+const app = new Hono();
+const db = drizzle(env.DB);
 
-export default app
+app.get("/", (c) => {
+  return c.text("Hello Hono!");
+});
+
+export default app;
+

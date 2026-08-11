@@ -7,9 +7,16 @@
     "cf-typegen": "wrangler types --env-interface CloudflareBindings"
   },
   "dependencies": {
+    "dotenv": "^17.4.2",
+    "drizzle-orm": "^1.0.0-rc.4",
     "hono": "^4.13.1"
   },
   "devDependencies": {
+    "@hono/eslint-config": "^2.1.1",
+    "@types/node": "^26.2.0",
+    "drizzle-kit": "^1.0.0-rc.4",
+    "prettier": "^3.9.6",
+    "tsx": "^4.23.12",
     "wrangler": "^4.110.0"
   }
 }
